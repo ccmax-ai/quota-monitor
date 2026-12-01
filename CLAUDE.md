@@ -25,6 +25,9 @@ tsconfig.json - 继承 .orca/types/tsconfig.json，供 `npx -p typescript tsc -p
 
 平台约束（2026-12-01 核对 Orca v1.4.284 源码）：
 - 状态栏项只有 text(≤64)/icon/tone/tooltip(≤256)/command，不支持浮层（官方需求 #48088、#48465 未实现）；一项只能一种颜色，故拆 4 项。
+- 社区目录（stablyai/orca-community-plugins）按 GitHub 数字 repoId/ownerId 绑定插件 ID，且只增不删：
+  ⚠⚠ 转移或改名仓库会被 identity-hold 扣住、等维护者手工确认（实测数周无人处理）。换发布者或 id 的做法是：新建仓库重新发布，旧仓库转回原处、删掉新 id 的标签并归档。
+  ⚠ 新仓库只推当前 id 的版本标签；推入旧 id 的标签会凭空多出一个条目。版本号一旦收录不可复用（releases.lock.json 先到先得）。
 - 手机端不渲染任何插件 UI；插件唯一能触达手机的是 notifications.show（经 dispatchPlugin 转发为推送）。
 
 开发循环：`orca plugin test .` → `npx -p typescript tsc -p .` → `orca plugin dev reload .`。
